@@ -14,14 +14,14 @@ jobs:
       - name: Unpack built site
         run: |
           set -e
-          test "$(ls payload/p* | wc -l)" -eq 6
+          test "$(ls payload/p* | wc -l)" -eq 4
           cat payload/p* | base64 -d > dist.tgz
-          echo "11da2d2c6404c9ec5a559598f4ba2897ecb1e2ede5a4853c88da98da3640d6f4  dist.tgz" | sha256sum -c -
-          rm -f index-BRxGAcH7.js index-D30a1zVK.css
+          echo "e796bb791a1b71f29678e0426d25c9a7a97e8d1dfa6eb6f1e14b608077b7578a  dist.tgz" | sha256sum -c -
+          rm -f index-DDBU6rB5.js
           tar xzf dist.tgz
           rm -rf payload dist.tgz
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
-          git commit -m "Publish Z-Level build (fixes)"
+          git commit -m "Publish Z-Level build (specialization label)"
           git push
